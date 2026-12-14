@@ -6,10 +6,9 @@ PROGRAM verlet_airdrag
     REAL(real64) :: g  = -9.81_real64
 
     REAL(real64) :: m      = 80.00_real64
-    REAL(real64) :: r_ball = 26.7_real64
     REAL(real64) :: C_D    = 0.47_real64
     REAL(real64) :: rho    = 1.00_real64
-    REAL(real64) :: A, kdrag
+    REAL(real64) :: A = 26.7_real64, kdrag
 
     INTEGER(int32) :: myunit  = 11
     INTEGER(int32) :: n_steps = 1000
@@ -24,7 +23,6 @@ PROGRAM verlet_airdrag
     REAL(real64) :: a_x, a_y
     REAL(real64) :: x_old, y_old, x_now, y_now, x_new, y_new
 
-    A     = pi * r_ball**2
     kdrag = 0.5_real64 * rho * C_D * A
 
     theta_rad = theta * pi / 180.0_real64

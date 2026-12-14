@@ -1,6 +1,7 @@
 PROGRAM rk4_runtime_error
+    USE, INTRINSIC :: ISO_FORTRAN_ENV
     IMPLICIT NONE
-    INTEGER :: n_cases = 8
+    INTEGER, PARAMETER :: n_cases = 8
     REAL(real64) :: t_end = 420.0D0
     REAL(real64) :: RC_adjusted = 125.0248781337635D0
     REAL(real64) :: q0_adjusted = 344.326433674D-6
@@ -23,7 +24,7 @@ PROGRAM rk4_runtime_error
 
         WRITE(runtime_file,'(A,I0,A)') 'RK4Runtime_n', n, '.txt'
 
-        OPEN(20, FILE="runtime_file", STATUS='replace', ACTION='write')
+        OPEN(20, FILE=runtime_file, STATUS='replace', ACTION='write')
         WRITE(20,'(A20,1X,A20)') 'runtime', 'point_error'
 
         DO i = 1, n
