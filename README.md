@@ -44,23 +44,26 @@ compared against measured data.
 the discharge of a 220 uF capacitor through a 470 kOhm resistor.
 `mse_euler.f90` and `runtime_mse_euler.f90` interpolate the numerical
 solution onto the times of 29 measured voltage readings and report mean
-squared error, which `plot.ipynb` sweeps across step sizes by rewriting
-the Fortran source, recompiling it through subprocess, and parsing the
-output. `circuitrk4_newRC.f90` reruns the integration with the time
+squared error. `circuitrk4_newRC.f90` reruns the integration with the time
 constant and initial charge fitted from the measurements rather than
 from nominal component values; the fitted time constant differs from the
 nominal one by about twenty percent.
 
 *Projectile motion.* `no_airdrag.f90` and `airdrag.f90` integrate a
 launch with and without quadratic drag; `skydiving.f90` applies the same
-integrator to a falling body under a canopy. `Verlet.ipynb` compares
-predicted range against ten measured ranges with a kernel density
-estimate and one, two, and three sigma coverage.
+integrator to a falling body under a canopy. `Verlet.ipynb` plots the
+simulated trajectories and, separately, the distribution of ten measured
+ranges with a kernel density estimate and one, two, and three sigma
+coverage. The simulated and measured ranges have not been reconciled.
 
 `euler_runtime_error.f90` and `rk4_runtime_error.f90` are the versions
-instrumented to report global error against the analytic solution as a
-function of step size, which is where the first order and fourth order
-scaling show up.
+instrumented to record squared error against the analytic solution and
+cumulative CPU time at each step, for eight step sizes.
+`Circuit_Euler_MSE.ipynb` and `Circuit_RK4_MSE.ipynb` plot them.
+
+*Integrator check.* `euler.f90` applies forward Euler to dy/dx = cos x
+at ten step sizes; `plot.ipynb` compiles it and plots the mean squared
+error against sin x.
 
 ## quantum/
 
@@ -68,9 +71,16 @@ Grover's search on four qubits in Qiskit. The oracle is built as a
 diagonal gate parameterized by an arbitrary target list, and the
 diffusion operator from a multi controlled X conjugated by Hadamards, so
 the same circuit handles both a single marked state and a larger marked
-set. `GSCP26_Grover_Assignment.ipynb` runs one and three iterations
-against a ten state target set at 50,000 shots, compares the result to
-classical random search over 2,000 trials, and checks the measured
-success probability against the analytic amplitude amplification
-expression. `QuantumComputingRuntimeplots.ipynb` sweeps shot counts from
-250 to 50,000 to show convergence.
+set. `GSCP26_Grover_Assignment.ipynb` runs one iteration on two single
+state targets and on a ten state target set at 50,000 shots, compares
+the results to classical random search over 2,000 trials, and checks
+them against the analytic amplitude amplification expression. It also
+sweeps iteration count from 0 to 6 and shot count from 10 to 50,000.
+`QuantumComputingRuntimeplots.ipynb` runs three iterations on the single
+targets and two on the ten state set, and compares runtime with ten
+classical trials.
+
+## AI assistance
+
+In December 2026, Claude, an AI model, was used to fix build and runtime
+errors in `integrators/` and to revise this README.
