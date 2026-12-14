@@ -52,9 +52,10 @@ nominal one by about twenty percent.
 *Projectile motion.* `no_airdrag.f90` and `airdrag.f90` integrate a
 launch with and without quadratic drag; `skydiving.f90` applies the same
 integrator to a falling body under a canopy. `Verlet.ipynb` plots the
-simulated trajectories and, separately, the distribution of ten measured
-ranges with a kernel density estimate and one, two, and three sigma
-coverage. The simulated and measured ranges have not been reconciled.
+simulated trajectories, the distribution of five measured ranges for the
+plastic ball launched at 30 degrees from 1.00 m, with a kernel density
+estimate and one, two, and three sigma coverage, and the difference
+between the simulated range with drag and the measured mean.
 
 `euler_runtime_error.f90` and `rk4_runtime_error.f90` are the versions
 instrumented to record squared error against the analytic solution and
